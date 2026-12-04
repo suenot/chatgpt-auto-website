@@ -12,7 +12,7 @@ How the site's meanings and headlines were chosen (2026-12-04, v1.0.0). Two auth
 
 Codex proposed 16 candidates; Claude added the reply-identity angle. Kept 8, one per section:
 
-1. The slow part with many long-running chats is the follow-up: noticing a finished answer, reading it, choosing the next question. (thesis)
+1. The slow part with many long-running chats is the follow-up: noticing a finished answer, reading it, choosing the next question. (thesis; replaced in 1.5.0, see the last section)
 2. Claude Code or Codex runs ChatGPT chats through a local MCP server, on your subscription, no API key. (hero)
 3. A task travels send() → file queue → one browser worker → ChatGPT → replies/ → wait(); the agent decides, the browser only types. (path)
 4. Only a finished, stable answer to the active request counts; an unverified send is never resent. (checks)
@@ -139,3 +139,21 @@ Codex and I both picked "Page not found" / "Страница не найдена
 ## GitHub link target (1.4.1)
 
 Owner decision 2026-12-04: the site links straight to the product repository, github.com/suenot/chatgpt-auto-mcp, not to the workspace (the workspace holds only submodules). The kicker shows the same address. The install block follows that repository's README: clone, install from `requirements.txt`, data in `~/.chatgpt-auto`. The run.c0 comment gained "code" because the block now starts with `git clone`. No other copy changed.
+
+## Why ChatGPT: the thesis (1.5.0)
+
+Owner feedback on the thesis ("A deep answer takes minutes. With ten chats open, the slow part is you…"): a dumb text; it must sell a meaning. Owner's meaning: the ChatGPT chat is (a) cheaper than Codex and (b) smarter than Codex, but it cannot work with your computer (CMDOP teaches it that) and cannot solve tasks on its own for long (about ten minutes at most, then someone has to push it and check it). For orchestration ten minutes is fine, and that is what chatgpt-auto solves.
+
+Meanings:
+1. ChatGPT is smarter than Codex. **Kept**: the reason to bring ChatGPT into a Claude Code or Codex workflow at all.
+2. ChatGPT is cheaper than Codex. **Kept**: the second reason. Stated as the owner's claim, with no number.
+3. Gap one: on its own ChatGPT cannot touch your computer; CMDOP gives it access. **Kept**.
+4. Gap two: it stops after about ten minutes and waits; ChatGPT Auto puts Claude Code or Codex in charge, which checks each answer and sends the next task. **Kept**. The owner's point that ten-minute rounds suit orchestration is carried by "checks each answer and sends the next task": every round ends with a check.
+Dropped: many chats at once (the pacing section says it), no API key (hero note), the send/wait mechanics (next section), the agent saving its own tokens (folded into "cheaper").
+
+Variants, Claude (EN, 12): "ChatGPT is smarter than Codex and cheaper. It lacks two things: hands and stamina…", "The smartest, cheapest coder you have can't open a terminal and quits after ten minutes. That's ChatGPT…", "Pay for ChatGPT's brain, not for Codex tokens…", "Think in ChatGPT, work through Claude…", "ChatGPT is the better engineer and the cheaper one. It has no computer and no patience…" and others. RU (8): "ChatGPT умнее Codex и дешевле. Но у него нет рук и нет выдержки…", "ChatGPT умнее и дешевле Codex. Два но: …", "В чате ChatGPT думает глубже Codex и стоит дешевле…" and others. Variants with unprovable comparisons ("ten minutes of ChatGPT beats an hour of Codex") were dropped.
+
+Variants, Codex (gpt-6.2-sol, high; 12 EN, 8 RU). Its picks: "ChatGPT can give you better answers for less than Codex. CMDOP gives ChatGPT access to your computer. ChatGPT Auto lets Claude Code or Codex check each answer and send the next prompt until the task is done." / "ChatGPT может лучше Codex разбираться в сложных задачах и обходиться дешевле…". Codex dropped the ten-minute limit as an overstated universal ceiling and hedged every claim with "can".
+
+Winner, Claude's, built on the owner's "but": "ChatGPT is smarter than Codex and cheaper. But alone it can't touch your computer, and it stops after about ten minutes. CMDOP gives it your computer. ChatGPT Auto puts Claude Code or Codex in charge: your agent checks each answer and sends the next task." RU: "ChatGPT умнее Codex и дешевле. Но сам он не умеет работать с вашим компьютером и минут через десять останавливается. Доступ к компьютеру дает CMDOP. А ChatGPT Auto ставит над ним Claude Code или Codex: агент проверяет каждый ответ и дает следующую задачу."
+Why: the claim, the two gaps and the tool for each gap, in that order, which is the owner's argument. Codex's versions listed the same parts without the "but", so the reader never sees why two tools are needed; "can" on every claim made the selling point read as a disclaimer. "About ten minutes" stays, worded as approximate, because it is the owner's observed limit and the reason an orchestrator is needed.

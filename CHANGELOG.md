@@ -4,6 +4,11 @@ All notable changes to the ChatGPT Auto website. Format: [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-04
+
+### Changed
+- The first section under the hero now says why to use ChatGPT at all: it is smarter than Codex and cheaper, but on its own it cannot touch your computer and stops after about ten minutes. CMDOP covers the first gap, ChatGPT Auto the second: Claude Code or Codex checks each answer and sends the next task. Before, the section only described the chore of watching many chats, which did not say what the tool is worth.
+
 ## [1.4.1] - 2026-12-04
 
 ### Changed
