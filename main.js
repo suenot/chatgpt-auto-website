@@ -102,7 +102,8 @@ getJson('version.json').catch(() => getJson('package.json'))
   const flow = $('#chainFlow');
   if (!flow) return;
   const nodes = $$('.cf-node', flow), links = $$('.cf-link', flow);
-  if (reduce || !window.gsap) { flow.classList.add('still'); return; }
+  if (reduce || !window.gsap) return; // stays lit and still (CSS default)
+  flow.classList.add('live');
   const on = (el, v) => () => el.classList.toggle('on', v);
   const tl = gsap.timeline({ repeat: -1, repeatDelay: .6, delay: 1.6 });
   nodes.forEach((n, i) => {

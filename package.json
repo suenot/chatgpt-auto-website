@@ -1,7 +1,8 @@
 {
   "name": "chatgpt-auto-website",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
+  "license": "MIT",
   "description": "Static site for ChatGPT Auto: how a terminal agent runs ChatGPT chats through the chatgpt-bot MCP server",
   "scripts": {
     "dev": "python3 -m http.server 8000"

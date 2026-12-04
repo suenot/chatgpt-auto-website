@@ -12,6 +12,8 @@ window.CAI18n = (() => {
   let lang = LANGS.includes(q) ? q : LANGS.includes(store.get()) ? store.get() : /(^|\s)ru/.test(nav) ? 'ru' : 'en';
   if (LANGS.includes(q)) store.set(q);
   document.documentElement.lang = lang;
+  // ?lang=ru is the indexable Russian page (hreflang pairs in index.html): its canonical points at itself.
+  if (q === 'ru') { const c = document.querySelector('link[rel=canonical]'); if (c) c.href = c.href.split('?')[0] + '?lang=ru'; }
   const RU = {};
   const ATTRS = [['i18nAria', 'aria-label'], ['i18nAlt', 'alt'], ['i18nTitle', 'title'], ['i18nContent', 'content'], ['i18nPlaceholder', 'placeholder']];
 

@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Source of assets/og.png (1200x630 link preview). Render: open at 1200x630 and screenshot; see docs/render-icons.py. -->
+<html lang="en"><head><meta charset="utf-8"><title>og</title>
+<style>
+@font-face{font-family:"Space Grotesk";font-weight:400 700;src:url(../assets/fonts/space-grotesk-latin.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400 600;src:url(../assets/fonts/jetbrains-mono-latin.woff2) format("woff2")}
+*{margin:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;background:#07080a;color:#e9edf0;font-family:"Space Grotesk",sans-serif;overflow:hidden}
+.card{position:relative;width:1200px;height:630px;padding:64px 72px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:500;letter-spacing:-.01em}
+.brand b{font-weight:700}
+.brand svg{width:46px;height:46px;color:#c6ff3d}
+h1{margin-top:auto;font-size:75px;line-height:1.04;letter-spacing:-.035em;font-weight:700}
+h1 span{display:block}
+h1 span+span{color:#c6ff3d}
+.chain{display:flex;align-items:center;gap:14px;margin-top:52px}
+.node{flex:none;padding:13px 18px;border:1.5px solid #c6ff3d;border-radius:14px;background:#07080a}
+.node b{display:block;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.node small{display:block;margin-top:3px;font:15px/1.2 "JetBrains Mono",monospace;color:#7c868f}
+.link{flex:1;display:grid;gap:9px;justify-items:center}
+.link span{font:600 15px/1 "JetBrains Mono",monospace;color:#c6ff3d}
+.link i{display:block;width:100%;height:2px;background:#c6ff3d;position:relative}
+.link i::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:8px solid #c6ff3d;border-right:0}
+.url{position:absolute;right:72px;top:72px;font:15px/1 "JetBrains Mono",monospace;color:#7c868f}
+</style></head>
+<body><div class="card">
+  <div class="brand"><svg viewBox="0 0 64 64" fill="currentColor"><path fill-rule="evenodd" d="M14 7H50A10 10 0 0 1 60 17V40A10 10 0 0 1 50 50H29L16 59V50H14A10 10 0 0 1 4 40V17A10 10 0 0 1 14 7ZM17 19.5L30.5 28.5L17 37.5V32L22.5 28.5L17 25ZM33 33.5H47V38.5H33Z"/></svg><span>ChatGPT <b>Auto</b></span></div>
+  <div class="url">chatgpt-auto.suenot.com</div>
+  <h1><span>Claude runs ChatGPT.</span><span>ChatGPT runs your computer.</span></h1>
+  <div class="chain">
+    <div class="node"><b>Claude Code</b><small>decides</small></div>
+    <div class="link"><span>chatgpt-auto</span><i></i></div>
+    <div class="node"><b>ChatGPT</b><small>thinks</small></div>
+    <div class="link"><span>cmdop</span><i></i></div>
+    <div class="node"><b>your computer</b><small>runs commands</small></div>
+  </div>
+</div></body></html>

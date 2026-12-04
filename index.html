@@ -4,22 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="meta.title">ChatGPT Auto: your terminal agent runs your ChatGPT chats</title>
-<meta name="description" data-i18n-content="meta.desc" content="A local MCP server that lets Claude Code or Codex run many ChatGPT chats on your own subscription: it sends each task, waits for the answer and decides what to ask next. No API key.">
+<meta name="description" data-i18n-content="meta.desc" content="Local MCP server: Claude Code or Codex runs many ChatGPT chats on your subscription, waits for each answer and decides what to ask next. No API key.">
 <meta name="theme-color" content="#07080a">
 <link rel="canonical" href="https://chatgpt-auto.suenot.com/">
+<link rel="alternate" hreflang="en" href="https://chatgpt-auto.suenot.com/">
+<link rel="alternate" hreflang="ru" href="https://chatgpt-auto.suenot.com/?lang=ru">
+<link rel="alternate" hreflang="x-default" href="https://chatgpt-auto.suenot.com/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="ChatGPT Auto">
 <meta property="og:url" content="https://chatgpt-auto.suenot.com/">
 <meta property="og:title" content="ChatGPT Auto: your terminal agent runs your ChatGPT chats">
 <meta property="og:description" content="A local MCP server that lets Claude Code or Codex run many ChatGPT chats on your own subscription. No API key.">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://chatgpt-auto.suenot.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ChatGPT Auto: Claude Code runs ChatGPT through chatgpt-auto, and ChatGPT runs your computer through cmdop.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script src="theme.js"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "ChatGPT Auto",
+ "url": "https://chatgpt-auto.suenot.com/",
+ "description": "Local MCP server: Claude Code or Codex runs many ChatGPT chats on your subscription, waits for each answer and decides what to ask next. No API key.",
+ "applicationCategory": "DeveloperApplication",
+ "operatingSystem": "macOS, Windows, Linux",
+ "image": "https://chatgpt-auto.suenot.com/assets/og.png",
+ "author": {
+  "@type": "Person",
+  "name": "suenot",
+  "url": "https://github.com/suenot"
+ }
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#top" data-i18n="skip">Skip to content</a>
 <div class="progress" id="progress"></div>
 
 <header class="nav">
@@ -56,7 +84,7 @@
       </div>
       <div class="hero-cta">
         <a class="btn" href="#path"><span data-i18n="hero.cta">Follow one task</span> <i aria-hidden="true">↓</i></a>
-        <span class="mono dim small" data-i18n="hero.note">no API key, one browser tab on your <span class="rot"></span></span>
+        <span class="mono dim small" data-i18n="hero.note">no API key, one browser tab on your <span class="rot">Mac, Windows PC or server</span></span>
       </div>
     </div>
     <div class="ticker mono" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
@@ -180,7 +208,7 @@
   <section class="run" id="run">
     <div class="wrap">
       <p class="kicker">run.sh</p>
-      <h2 class="h-big" data-i18n="run.title">Runs on your <span class="rot"></span></h2>
+      <h2 class="h-big" data-i18n="run.title">Runs on your <span class="rot">Mac, Windows PC or server</span></h2>
       <p class="body" data-i18n="run.body">One worker, one signed-in browser profile and a folder of plain files. Start it once: it restarts after a crash and comes back when you log in.</p>
       <div class="run-grid">
         <pre class="code" tabindex="0"><span class="c" data-i18n="run.c0"># once: dependencies, browser, ChatGPT login</span>
@@ -252,10 +280,10 @@ curl -fsSL https://install.cmdop.ai | sh
 
   <section class="contact" id="contact">
     <div class="wrap">
-      <a class="kicker contact-link" href="https://t.me/suenot" target="_blank" rel="noopener">t.me/suenot</a>
-      <h2 class="h-big" data-i18n="ct.title">Want ChatGPT Auto?</h2>
-      <p class="body" data-i18n="ct.body">There is no public download. Write to the author on Telegram and say where it will run: Mac, Windows or a server.</p>
-      <a class="btn contact-btn" href="https://t.me/suenot" target="_blank" rel="noopener"><span data-i18n="ct.btn">Message on Telegram</span> <i aria-hidden="true">↗</i></a>
+      <a class="kicker contact-link" href="https://github.com/suenot/chatgpt-auto" target="_blank" rel="noopener">github.com/suenot/chatgpt-auto</a>
+      <h2 class="h-big" data-i18n="ct.title">Read the code, then run it</h2>
+      <p class="body" data-i18n="ct.body">Everything that touches your ChatGPT account is in the repository. The README goes from git clone to a first chat: install, sign in once, connect Claude Code or Codex.</p>
+      <a class="btn contact-btn" href="https://github.com/suenot/chatgpt-auto" target="_blank" rel="noopener"><span data-i18n="ct.btn">Open on GitHub</span> <i aria-hidden="true">↗</i></a>
     </div>
   </section>
 </main>
@@ -266,8 +294,8 @@ curl -fsSL https://install.cmdop.ai | sh
   <p class="mono dim small" data-i18n="foot.note">A local tool for your own ChatGPT account. Not affiliated with OpenAI.</p>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/gsap-3.12.5/gsap.min.js"></script>
+<script src="assets/vendor/gsap-3.12.5/ScrollTrigger.min.js"></script>
 <script src="i18n.js"></script>
 <script src="i18n.ru.js"></script>
 <script src="main.js"></script>

@@ -99,3 +99,39 @@ Node role words (under Claude Code, ChatGPT, your computer). Claude: "decides / 
 Section headline. Claude: "Connect ChatGPT to your computer", "Give ChatGPT a computer". Codex picks: "Connect CMDOP", "Add CMDOP to ChatGPT"; RU "Подключите CMDOP", "Добавьте CMDOP в ChatGPT". Winner: "Add CMDOP to ChatGPT" / "Добавьте CMDOP в ChatGPT": the hero already says what it gives, so the section only has to say what to do.
 
 Body: Codex's, shortened and starting with "Optional" ("Optional: with CMDOP, ChatGPT reads files, runs commands and starts tasks on your Mac or Linux server."). Footnote: Codex's, shortened ("Read-only until you allow more. No Windows yet.").
+
+## Audit fixes and GitHub section (1.4.0)
+
+### Contact block: GitHub instead of Telegram
+
+The code is going public, so the contact block now sends readers to the repository.
+
+Candidate meanings (mine and Codex's, merged):
+- The code that drives your logged-in ChatGPT account can be read before you run it. **Chosen.** This is the first question a careful reader has about a tool that types into their account.
+- The README goes from `git clone` to a first chat (install, sign in once, connect Claude Code or Codex). **Chosen.** It tells the reader where to start and what the end state is.
+- It runs locally on your subscription with no API key. Dropped: the hero and the how-it-works section already say it.
+- The repository holds the MCP server and the site as submodules. Dropped: an internal detail.
+- "Open source". Dropped: no license has been chosen yet, so the claim would be false.
+
+Headlines, mine: Read the code, then run it * / The code is on GitHub / Check what it does with your account / From git clone to first chat / See every line that touches ChatGPT / Run it from the repository / Clone it and connect your agent / All of it is in one repository / Start with the README / Your account, readable code / Get ChatGPT Auto.
+Headlines, Codex: ChatGPT Auto on GitHub * / Set up ChatGPT Auto / Get the code / Explore the source code / Code and setup instructions / Clone the repository / Start with the README / Run ChatGPT Auto locally / Install the MCP server / Connect Claude Code or Codex / Use your ChatGPT subscription / Run it on your computer.
+
+Winner: "Read the code, then run it" / "Прочитайте код, потом запускайте". It answers the trust question first and the action second. Codex's pick "ChatGPT Auto on GitHub" repeats the kicker above it (github.com/suenot/chatgpt-auto).
+
+Body, winner (mine): "Everything that touches your ChatGPT account is in the repository. The README goes from git clone to a first chat: install, sign in once, connect Claude Code or Codex." Codex's best body listed the same steps but without the account sentence, which is the reason to read the code.
+
+Button: "Open on GitHub" / "Открыть на GitHub" (mine) over Codex's "Open repository": the link leaves the site, so the label names where it goes.
+
+JSON-LD author url now points to github.com/suenot.
+
+### Meta description
+
+The old one was 190+ characters and got cut in search results. New: 148 (EN) and 152 (RU) characters, stating what it is (a local MCP server), who drives it (Claude Code or Codex) and the two facts a searcher checks (many chats, your subscription, no API key). Codex's variants led with the same two meanings; its #10 "contact the author on Telegram" is now obsolete.
+
+### 404 page
+
+Codex and I both picked "Page not found" / "Страница не найдена" and "Back to home" / "На главную": the plain wording is the clearest and nothing cleverer earned its place. Body, mine: "Nothing lives at this address. The whole site is one page." It explains why any deep link misses, which Codex's "This link doesn't lead to a page" does not. The visual is the hero chain, broken between "your link" and "a page".
+
+### Link-preview image alt
+
+"ChatGPT Auto: Claude Code runs ChatGPT through chatgpt-auto, and ChatGPT runs your computer through cmdop." One sentence that carries the chain in reading order. Codex's arrow version (Claude Code → chatgpt-auto → …) reads badly in a screen reader.

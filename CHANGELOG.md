@@ -4,6 +4,22 @@ All notable changes to the ChatGPT Auto website. Format: [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-04
+
+### Changed
+- The closing block now points to the code on GitHub instead of Telegram: "Read the code, then run it", with a link to github.com/suenot/chatgpt-auto. The structured data names the author by their GitHub profile.
+- Fonts (Space Grotesk, Manrope, JetBrains Mono) and GSAP are served from the site itself instead of Google Fonts and cdnjs: no third-party requests, and a strict Content-Security-Policy is possible. Font licenses are in `assets/fonts/`.
+- Shorter meta description (148 characters in English, 152 in Russian), so search results show it whole.
+- Without JavaScript, or with reduced motion, the hero chain is shown lit and the platform line reads "Mac, Windows PC or server" instead of an empty rotating slot.
+
+### Added
+- Link previews: a 1200×630 image with the headline and the chain, Open Graph and Twitter tags, a favicon.ico for old browsers and an Apple touch icon.
+- `robots.txt`, `sitemap.xml` with both languages, hreflang links, and a canonical that keeps `?lang=ru` as its own page.
+- A 404 page in the site's style: the hero chain broken between "your link" and "a page", in English and Russian.
+- Security headers on every response: Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy. Fonts and vendored scripts are cached for a year.
+- A "Skip to content" link for keyboard users.
+- MIT license for the site code.
+
 ## [1.3.0] - 2026-12-04
 
 ### Changed
