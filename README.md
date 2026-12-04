@@ -25,6 +25,6 @@ python3 -m http.server 8000   # then open http://localhost:8000 (?lang=ru for Ru
 
 Version: `package.json` is the single source; the footer reads it. Every release gets an entry in `CHANGELOG.md` and an annotated tag `vX.Y.Z`.
 
-Facts on the page (timings, file names, tool names) come from `bot.py`, `mcp_server.py` and the root `README.md`. When those change, update the copy here too.
+Facts on the page (timings, file names, tool names, install commands) come from `bot.py`, `mcp_server.py` and the README of [suenot/chatgpt-auto-mcp](https://github.com/suenot/chatgpt-auto-mcp). When those change, update the copy here too.
 
 License: site code [MIT](LICENSE); fonts under the SIL Open Font License; GSAP under its own license (see the file headers in `assets/vendor/`).

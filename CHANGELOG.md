@@ -4,6 +4,12 @@ All notable changes to the ChatGPT Auto website. Format: [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-04
+
+### Changed
+- The GitHub link in the closing block now opens the product itself, github.com/suenot/chatgpt-auto-mcp, instead of the workspace repository, which holds only submodules.
+- The install block starts with `git clone` of that repository, installs from its `requirements.txt`, and stops the worker with `touch ~/.chatgpt-auto/STOP`: the worker's data now lives in `~/.chatgpt-auto`, apart from the code.
+
 ## [1.4.0] - 2026-12-04
 
 ### Changed

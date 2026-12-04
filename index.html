@@ -211,9 +211,11 @@
       <h2 class="h-big" data-i18n="run.title">Runs on your <span class="rot">Mac, Windows PC or server</span></h2>
       <p class="body" data-i18n="run.body">One worker, one signed-in browser profile and a folder of plain files. Start it once: it restarts after a crash and comes back when you log in.</p>
       <div class="run-grid">
-        <pre class="code" tabindex="0"><span class="c" data-i18n="run.c0"># once: dependencies, browser, ChatGPT login</span>
+        <pre class="code" tabindex="0"><span class="c" data-i18n="run.c0"># once: code, dependencies, browser, ChatGPT login</span>
+git clone https://github.com/suenot/chatgpt-auto-mcp.git
+cd chatgpt-auto-mcp
 python3 -m venv .venv
-.venv/bin/python -m pip install -r mcp/requirements.txt
+.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m camoufox fetch
 .venv/bin/python login.py
 
@@ -224,7 +226,7 @@ claude mcp add chatgpt-bot -- \
 <span class="c" data-i18n="run.c2"># the worker: restarts itself after a crash</span>
 ./run.sh
 <span class="c" data-i18n="run.c3"># clean stop</span>
-touch STOP</pre>
+touch ~/.chatgpt-auto/STOP</pre>
         <ul class="files">
           <li><code>inbox/ → results/</code><span data-i18n="run.f0">The command queue: one JSON file per command, picked up by the worker.</span></li>
           <li><code>replies/&lt;chat&gt;/&lt;n&gt;.md</code><span data-i18n="run.f1">Every finished answer in Markdown. Pictures go to a folder next to it.</span></li>
@@ -280,10 +282,10 @@ curl -fsSL https://install.cmdop.ai | sh
 
   <section class="contact" id="contact">
     <div class="wrap">
-      <a class="kicker contact-link" href="https://github.com/suenot/chatgpt-auto" target="_blank" rel="noopener">github.com/suenot/chatgpt-auto</a>
+      <a class="kicker contact-link" href="https://github.com/suenot/chatgpt-auto-mcp" target="_blank" rel="noopener">github.com/suenot/chatgpt-auto-mcp</a>
       <h2 class="h-big" data-i18n="ct.title">Read the code, then run it</h2>
       <p class="body" data-i18n="ct.body">Everything that touches your ChatGPT account is in the repository. The README goes from git clone to a first chat: install, sign in once, connect Claude Code or Codex.</p>
-      <a class="btn contact-btn" href="https://github.com/suenot/chatgpt-auto" target="_blank" rel="noopener"><span data-i18n="ct.btn">Open on GitHub</span> <i aria-hidden="true">↗</i></a>
+      <a class="btn contact-btn" href="https://github.com/suenot/chatgpt-auto-mcp" target="_blank" rel="noopener"><span data-i18n="ct.btn">Open on GitHub</span> <i aria-hidden="true">↗</i></a>
     </div>
   </section>
 </main>

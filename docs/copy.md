@@ -135,3 +135,7 @@ Codex and I both picked "Page not found" / "Страница не найдена
 ### Link-preview image alt
 
 "ChatGPT Auto: Claude Code runs ChatGPT through chatgpt-auto, and ChatGPT runs your computer through cmdop." One sentence that carries the chain in reading order. Codex's arrow version (Claude Code → chatgpt-auto → …) reads badly in a screen reader.
+
+## GitHub link target (1.4.1)
+
+Owner decision 2026-12-04: the site links straight to the product repository, github.com/suenot/chatgpt-auto-mcp, not to the workspace (the workspace holds only submodules). The kicker shows the same address. The install block follows that repository's README: clone, install from `requirements.txt`, data in `~/.chatgpt-auto`. The run.c0 comment gained "code" because the block now starts with `git clone`. No other copy changed.
