@@ -1,0 +1,4 @@
+{
+  "buildCommand": "cp package.json version.json",
+  "outputDirectory": "."
+}

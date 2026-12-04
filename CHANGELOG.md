@@ -4,6 +4,11 @@ All notable changes to the ChatGPT Auto website. Format: [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-04
+
+### Fixed
+- The footer version was empty on the published site: Vercel does not serve `package.json`. The build now copies it to `version.json`, which the page reads first.
+
 ## [1.0.1] - 2026-12-04
 
 ### Added

@@ -65,7 +65,11 @@ fetch('assets/logo.svg').then(r => r.text()).then(svg => {
 }).catch(() => {});
 
 // ---------- version: one source, package.json ----------
-fetch('package.json').then(r => r.json()).then(j => { $('#ver').textContent = 'v' + j.version; }).catch(() => {});
+// Vercel does not serve package.json, so its build copies it to version.json (vercel.json).
+// Locally (python -m http.server) only package.json exists.
+const getJson = u => fetch(u).then(r => { if (!r.ok) throw r.status; return r.json(); });
+getJson('version.json').catch(() => getJson('package.json'))
+  .then(j => { $('#ver').textContent = 'v' + j.version; }).catch(() => {});
 
 // ---------- scroll progress ----------
 const prog = $('#progress');
