@@ -187,6 +187,17 @@ section{position:relative}
 #heroTitle{font-size:clamp(64px,min(10.5vw,17svh),160px)}
 #heroTitle span{display:block}
 @media(max-width:760px){#heroCanvas{opacity:.32}}
+/* where it runs: every word sits in one grid cell, so the line keeps the width of the longest */
+.rot{display:inline-grid;justify-items:start;vertical-align:bottom;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em;color:var(--acc)}
+.rot>span{grid-area:1/1;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* contact */
+.contact{padding:18vh 0;border-top:1px solid var(--line)}
+.contact .body{margin-bottom:34px}
+.contact-link{display:inline-block;text-decoration:none;color:var(--acc)}
+.contact-link:hover{text-decoration:underline;text-underline-offset:4px}
+.contact-btn i{animation:none;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.contact-btn:hover i{transform:translate(2px,-2px)}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.btn i{animation:none}
   .big .w{opacity:1}

@@ -71,6 +71,32 @@ const getJson = u => fetch(u).then(r => { if (!r.ok) throw r.status; return r.js
 getJson('version.json').catch(() => getJson('package.json'))
   .then(j => { $('#ver').textContent = 'v' + j.version; }).catch(() => {});
 
+// ---------- where it runs: Mac / Windows PC / server ----------
+(() => {
+  const rots = $$('.rot');
+  if (!rots.length) return;
+  const words = [T('os.0', 'Mac'), T('os.1', 'Windows PC'), T('os.2', 'server')];
+  const all = T('os.all', 'Mac, Windows PC or server');
+  const still = reduce || !window.gsap;
+  rots.forEach(el => {
+    const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = all;
+    el.before(sr); el.setAttribute('aria-hidden', 'true'); el.textContent = '';
+    (still ? [all] : words).forEach(w => { const s = document.createElement('span'); s.textContent = w; el.appendChild(s); });
+    if (!still) gsap.set([...el.children].slice(1), { yPercent: 100, autoAlpha: 0 });
+  });
+  if (still) return;
+  let i = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    const n = (i + 1) % words.length;
+    rots.forEach(el => {
+      gsap.to(el.children[i], { yPercent: -100, autoAlpha: 0, duration: .45, ease: 'power3.in' });
+      gsap.fromTo(el.children[n], { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: .6, ease: 'power3.out', delay: .25 });
+    });
+    i = n;
+  }, 2600);
+})();
+
 // ---------- scroll progress ----------
 const prog = $('#progress');
 addEventListener('scroll', () => {

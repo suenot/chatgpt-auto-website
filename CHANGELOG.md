@@ -4,6 +4,14 @@ All notable changes to the ChatGPT Auto website. Format: [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-04
+
+### Added
+- A contact block at the bottom: there is no public download, so readers who want the tool write to the author on Telegram (t.me/suenot).
+
+### Changed
+- "Runs on your Mac" now cycles Mac, Windows PC and server, in the run heading and the hero note. Screen readers get the full list, and with reduced motion the list is shown without animation.
+
 ## [1.0.2] - 2026-12-04
 
 ### Fixed

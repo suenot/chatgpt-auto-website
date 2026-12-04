@@ -48,7 +48,7 @@
       <p class="lead" id="heroLead" data-i18n="hero.lead">Claude Code or Codex runs your ChatGPT chats from the terminal. It sends each task, waits out the long answer and decides what to ask next, on your own subscription with no API key.</p>
       <div class="hero-cta">
         <a class="btn" href="#path"><span data-i18n="hero.cta">Follow one task</span> <i aria-hidden="true">↓</i></a>
-        <span class="mono dim small" data-i18n="hero.note">runs on your Mac, in one browser tab</span>
+        <span class="mono dim small" data-i18n="hero.note">runs in one browser tab on your <span class="rot"></span></span>
       </div>
     </div>
     <div class="ticker mono" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
@@ -172,7 +172,7 @@
   <section class="run" id="run">
     <div class="wrap">
       <p class="kicker">run.sh</p>
-      <h2 class="h-big" data-i18n="run.title">Runs on your Mac</h2>
+      <h2 class="h-big" data-i18n="run.title">Runs on your <span class="rot"></span></h2>
       <p class="body" data-i18n="run.body">One worker, one signed-in browser profile and a folder of plain files. Start it once: it restarts after a crash and comes back when you log in.</p>
       <div class="run-grid">
         <pre class="code" tabindex="0"><span class="c" data-i18n="run.c0"># once: dependencies, browser, ChatGPT login</span>
@@ -218,6 +218,16 @@ touch STOP</pre>
         <div><h3 data-i18n="run.l1t">restarts</h3><p data-i18n="run.l1">Chats are tracked by ID, so a restarted worker picks them up where they were.</p></div>
         <div><h3 data-i18n="run.l2t">state in files</h3><p data-i18n="run.l2">One workstream gets one chat, one git branch and one status file. A fresh agent session starts from those files.</p></div>
       </div>
+    </div>
+  </section>
+
+  <!-- CONTACT: the tool is shared on request -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <a class="kicker contact-link" href="https://t.me/suenot" target="_blank" rel="noopener">t.me/suenot</a>
+      <h2 class="h-big" data-i18n="ct.title">Want ChatGPT Auto?</h2>
+      <p class="body" data-i18n="ct.body">There is no public download. Write to the author on Telegram and say where it will run: Mac, Windows or a server.</p>
+      <a class="btn contact-btn" href="https://t.me/suenot" target="_blank" rel="noopener"><span data-i18n="ct.btn">Message on Telegram</span> <i aria-hidden="true">↗</i></a>
     </div>
   </section>
 </main>
