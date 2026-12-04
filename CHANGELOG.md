@@ -4,6 +4,11 @@ All notable changes to the ChatGPT Auto website. Format: [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-04
+
+### Added
+- A CMDOP section before the contact block: "Claude runs ChatGPT. ChatGPT runs your computer." CMDOP is an optional companion MCP that lets the worker chats read files, run tests and check servers on your Mac or Linux server. The section shows the install commands, the ChatGPT connector step, the prompt line that tells a chat to use it, and what keeps you in control (read-only first, every call recorded, no open port). It also says plainly that CMDOP has no Windows build yet. A CMDOP link is added to the top menu.
+
 ## [1.1.0] - 2026-12-04
 
 ### Added

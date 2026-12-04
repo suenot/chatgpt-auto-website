@@ -60,3 +60,23 @@ Winner: "Want ChatGPT Auto?" / "Нужен ChatGPT Auto?". Both authors had it, 
 Body: Claude's ("There is no public download. Write to the author on Telegram and say where it will run: Mac, Windows or a server."), because Codex's bodies only repeated the handle. Button: "Message on Telegram" / "Написать в Telegram" (same in both).
 
 Full Codex outputs were kept in the session scratchpad and are not part of the repo.
+
+## CMDOP section (1.2.0)
+
+Owner brief: CMDOP (https://cmdop.ai) is "optional, but highly recommended": it lets ChatGPT work on your Mac, Windows PC or server, "almost like Codex". Mid-task the owner gave the framing: "ChatGPT Auto: Claude runs ChatGPT (through chatgpt-auto), and ChatGPT runs your computer."
+
+Facts checked on cmdop.ai (2026-12-04): macOS 14+ app and a Linux command; **Windows is not supported yet** ("Windows is coming"), so the section says Mac or Linux server, although ChatGPT Auto itself runs on Windows too. A new connection can only read; writing and commands are switched on by hand; every call is recorded; no open port; the ChatGPT plan must allow a custom MCP server.
+
+Meanings (Claude and Codex agreed on the first three):
+1. With CMDOP the worker chats act on your own machines: read files, run tests, check servers. **Kept** (core).
+2. It is optional; ChatGPT Auto works without it. **Kept** (owner's words).
+3. You keep control: read-only first, commands by hand, every call logged, revoke any time. **Kept**, as the fact list, because the reader is wary of shell access for a chatbot.
+4. How to set it up: Mac app or one Linux command, a custom MCP server in ChatGPT, then start a task with "work through cmdop mcp". **Kept**, as the code block (Codex dropped the prompt line; kept because it is how the owner uses it).
+5. Platforms and the plan requirement. **Kept** as fact lines.
+Dropped: pricing, MCP Registry, SDK licence, several machines in one chat, the 90-day approval.
+
+Headlines. Claude: "Let ChatGPT work on your machine", "Stop pasting files into chats", "Almost Codex, on your ChatGPT plan", "Give the chats hands" and 10 more. Codex picks: "Let your ChatGPT workers check the repo", "You decide whether ChatGPT can run commands". RU: "Пусть ChatGPT работает на вашем компьютере", "Хватит вставлять файлы в чат"; Codex "Пусть ChatGPT сам заглянет в репозиторий".
+
+Winner: the owner's own line, "Claude runs ChatGPT. ChatGPT runs your computer." / "Claude управляет ChatGPT. ChatGPT управляет вашим компьютером." It names the whole chain in two short sentences and places CMDOP as its second link, which none of the drafted variants did. The second sentence is in the accent colour because it is the part CMDOP adds.
+
+Body: Claude's, rebuilt around the chain ("ChatGPT Auto is the first link … CMDOP is the second …"). Codex's body used the first person ("I recommend"), which the site does not use. Fact lines: Claude's, plus Codex's plan requirement.

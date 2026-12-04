@@ -192,6 +192,13 @@ section{position:relative}
 .rot>span{grid-area:1/1;white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* contact */
+.addon{padding:16vh 0;border-top:1px solid var(--line)}
+.addon .run-grid{margin-bottom:34px}
+.chain{max-width:22ch}.chain span{display:block}.chain span+span{color:var(--acc)}
+.text-link{display:inline-flex;gap:8px;align-items:center;color:var(--acc);font-weight:700;text-decoration:none}
+.text-link:hover{text-decoration:underline;text-underline-offset:4px}
+.text-link i{font-style:normal;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.text-link:hover i{transform:translate(2px,-2px)}
 .contact{padding:18vh 0;border-top:1px solid var(--line)}
 .contact .body{margin-bottom:34px}
 .contact-link{display:inline-block;text-decoration:none;color:var(--acc)}

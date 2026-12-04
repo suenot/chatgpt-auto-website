@@ -1,6 +1,6 @@
 {
   "name": "chatgpt-auto-website",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Static site for ChatGPT Auto: how a terminal agent runs ChatGPT chats through the chatgpt-bot MCP server",
   "scripts": {
