@@ -4,6 +4,13 @@ All notable changes to the ChatGPT Auto website. Format: [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-04
+
+### Changed
+- The hero now gives the whole idea in two lines: "Claude runs ChatGPT. ChatGPT runs your computer." Under them a small live chain shows a task going from Claude Code through chatgpt-auto to ChatGPT, then through cmdop to your computer, one hop at a time. It pauses when the hero is off screen or the tab is hidden; with reduced motion it is shown lit and still. On phones the chain runs top to bottom.
+- The hero note now starts with "no API key".
+- The CMDOP section is cut to a headline, one sentence, the install command, the prompt line and one note (read-only until you allow more, no Windows yet), plus the guide link. The fact list and the connector details are left to the CMDOP guide.
+
 ## [1.2.0] - 2026-12-04
 
 ### Added

@@ -97,6 +97,37 @@ getJson('version.json').catch(() => getJson('package.json'))
   }, 2600);
 })();
 
+// ---------- hero chain: a task travels Claude Code -> ChatGPT -> your computer ----------
+(() => {
+  const flow = $('#chainFlow');
+  if (!flow) return;
+  const nodes = $$('.cf-node', flow), links = $$('.cf-link', flow);
+  if (reduce || !window.gsap) { flow.classList.add('still'); return; }
+  const on = (el, v) => () => el.classList.toggle('on', v);
+  const tl = gsap.timeline({ repeat: -1, repeatDelay: .6, delay: 1.6 });
+  nodes.forEach((n, i) => {
+    tl.call(on(n, true));
+    if (i === 1) tl.fromTo(n, { scale: 1 }, { scale: 1.05, duration: .35, yoyo: true, repeat: 3, ease: 'sine.inOut' });
+    else tl.to({}, { duration: .5 });
+    const l = links[i];
+    if (!l) return;
+    tl.call(on(l, true))
+      .set(l, { '--dot': 1 })
+      .fromTo(l, { '--p': 0 }, { '--p': 1, duration: .9, ease: 'power2.inOut' })
+      .set(l, { '--dot': 0 });
+  });
+  tl.to({}, { duration: 1.6 })
+    .call(() => { nodes.concat(links).forEach(e => e.classList.remove('on')); })
+    .to(links, { '--p': 0, duration: .45, ease: 'power2.in' });
+  gsap.fromTo(flow, { opacity: 0 }, { opacity: 1, duration: .8, delay: 1.0, ease: 'power2.out', clearProps: 'opacity' });
+  gsap.from(nodes.concat(links), { y: 14, duration: .7, stagger: .08, ease: 'power3.out', delay: 1.0 });
+  // run only while the hero is on screen and the tab is visible
+  let seen = true;
+  const sync = () => (seen && !document.hidden ? tl.play() : tl.pause());
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(flow);
+  document.addEventListener('visibilitychange', sync);
+})();
+
 // ---------- scroll progress ----------
 const prog = $('#progress');
 addEventListener('scroll', () => {

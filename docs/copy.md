@@ -80,3 +80,22 @@ Headlines. Claude: "Let ChatGPT work on your machine", "Stop pasting files into 
 Winner: the owner's own line, "Claude runs ChatGPT. ChatGPT runs your computer." / "Claude управляет ChatGPT. ChatGPT управляет вашим компьютером." It names the whole chain in two short sentences and places CMDOP as its second link, which none of the drafted variants did. The second sentence is in the accent colour because it is the part CMDOP adds.
 
 Body: Claude's, rebuilt around the chain ("ChatGPT Auto is the first link … CMDOP is the second …"). Codex's body used the first person ("I recommend"), which the site does not use. Fact lines: Claude's, plus Codex's plan requirement.
+
+## Hero chain and a shorter CMDOP section (1.3.0)
+
+Owner feedback on 1.2.0: the CMDOP section is "too hard, too many words"; the meaning (chatgpt-auto plus CMDOP) belongs in the hero, with motion.
+
+Meanings:
+1. The whole product in one chain: Claude Code runs ChatGPT through chatgpt-auto; ChatGPT runs your computer through CMDOP. **Kept**, moved into the hero as the lead line plus a live diagram.
+2. No API key, your own subscription. **Kept**, shortened into the hero note ("no API key, one browser tab on your …").
+3. CMDOP is optional and how to add it. **Kept**, in the section, as one sentence and one command.
+4. You stay in control (read-only first). **Kept**, as one muted line; the five-fact list is dropped (it lives in the CMDOP guide).
+Dropped from the page: the connector address lines, "every call recorded", "no open port", the plan requirement.
+
+Hero lead: the owner's line, unchanged ("Claude runs ChatGPT. ChatGPT runs your computer." / "Claude управляет ChatGPT. ChatGPT управляет вашим компьютером.").
+
+Node role words (under Claude Code, ChatGPT, your computer). Claude: "decides / thinks / does the work"; RU "решает / думает / делает". Codex: "Starts chats / Assigns tasks / Runs commands"; RU "Открывает чаты / Ставит задачи / Выполняет команды"; also "Terminal / Assistant / Task runner", "Sends prompts / Gives instructions / Does work". Winner: Claude's first two ("decides", "thinks": one word each, which the owner asked for) and Codex's third ("runs commands": "does the work" was vague about what a computer does). The link labels are the tool names, chatgpt-auto and cmdop, so the diagram also says which tool does which hop.
+
+Section headline. Claude: "Connect ChatGPT to your computer", "Give ChatGPT a computer". Codex picks: "Connect CMDOP", "Add CMDOP to ChatGPT"; RU "Подключите CMDOP", "Добавьте CMDOP в ChatGPT". Winner: "Add CMDOP to ChatGPT" / "Добавьте CMDOP в ChatGPT": the hero already says what it gives, so the section only has to say what to do.
+
+Body: Codex's, shortened and starting with "Optional" ("Optional: with CMDOP, ChatGPT reads files, runs commands and starts tasks on your Mac or Linux server."). Footnote: Codex's, shortened ("Read-only until you allow more. No Windows yet.").
