@@ -4,6 +4,12 @@ All notable changes to the ChatGPT Auto website. Format: [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-04
+
+### Added
+- Published at https://chatgpt-auto.suenot.com (Vercel). Canonical URL and link preview tags, so shared links show the title and summary.
+- `.vercelignore` keeps the internal copy notes and README out of the published site.
+
 ## [1.0.0] - 2026-12-04
 
 The site is rebuilt around what ChatGPT Auto actually is: an MCP server that lets Claude Code or Codex run many ChatGPT chats on the owner's subscription, with one browser tab doing the typing.
