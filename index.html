@@ -1,85 +1,231 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Архитектура ChatGPT Auto, алгоритм обхода чатов и контракт инструментов MCP.">
-  <title>ChatGPT Auto · Документация разработчика</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.title">ChatGPT Auto: your terminal agent runs your ChatGPT chats</title>
+<meta name="description" data-i18n-content="meta.desc" content="A local MCP server that lets Claude Code or Codex run many ChatGPT chats on your own subscription: it sends each task, waits for the answer and decides what to ask next. No API key.">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">К содержанию</a>
-  <header class="bar">
-    <div class="shell bar-inner">
-      <a class="brand" href="#main"><span aria-hidden="true">↳</span> ChatGPT Auto</a>
-      <nav aria-label="Разделы документации">
-        <a href="#loop">Алгоритм</a>
-        <a href="#tools">MCP API</a>
-        <a href="#runtime">Запуск</a>
-      </nav>
+<div class="progress" id="progress"></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="ChatGPT Auto">
+    <span class="logo" id="navLogo"></span>
+    <span>ChatGPT <b>Auto</b></span>
+  </a>
+  <nav>
+    <a href="#path" data-i18n="nav.path">How it works</a>
+    <a href="#verify" data-i18n="nav.verify">Checks</a>
+    <a href="#pacing" data-i18n="nav.pacing">Pacing</a>
+    <a href="#limits" data-i18n="nav.limits">Limits</a>
+    <a href="#run" data-i18n="nav.run">Run it</a>
+    <span id="langSlot"></span>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO: many chats think, one tab visits them in turn -->
+  <section class="hero">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <div class="hero-logo" id="heroLogo" aria-hidden="true"></div>
+      <p class="kicker" data-split-fade data-i18n="hero.kicker">an MCP server for Claude Code and Codex</p>
+      <h1 class="h-mega" id="heroTitle"><span>ChatGPT</span> <span>Auto</span></h1>
+      <p class="lead" id="heroLead" data-i18n="hero.lead">Claude Code or Codex runs your ChatGPT chats from the terminal. It sends each task, waits out the long answer and decides what to ask next, on your own subscription with no API key.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#path"><span data-i18n="hero.cta">Follow one task</span> <i aria-hidden="true">↓</i></a>
+        <span class="mono dim small" data-i18n="hero.note">runs on your Mac, in one browser tab</span>
+      </div>
     </div>
-  </header>
-  <main class="shell" id="main">
-    <section class="hero" aria-labelledby="title">
-      <p class="eyebrow">Документация разработчика</p>
-      <h1 id="title">Как работает<br>ChatGPT Auto</h1>
-      <p class="lede">MCP-сервер принимает решения оркестратора. Python-воркер управляет одной вкладкой ChatGPT и сохраняет результаты в локальные файлы.</p>
-      <div class="flow" aria-label="Путь команды от оркестратора до браузера">
-        <div><strong>MCP-клиент</strong><small>stdio</small></div>
-        <div><strong>FastMCP</strong><small>mcp_server.py</small></div>
-        <div><strong>Очередь JSON</strong><small>inbox/ · results/</small></div>
-        <div><strong>Воркер</strong><small>bot.py</small></div>
-        <div><strong>ChatGPT</strong><small>Camoufox</small></div>
+    <div class="ticker mono" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="thesis" id="thesis">
+    <p class="big reveal-words" data-i18n="thesis">A deep answer takes minutes. With ten chats open, the slow part is you: spotting which one finished, reading it, choosing the next question. ChatGPT Auto hands that loop to your terminal agent.</p>
+  </section>
+
+  <!-- TASK PATH (pinned, scroll-scrubbed) -->
+  <section class="pin-section" id="path">
+    <div class="pin-stage">
+      <div class="pin-copy">
+        <p class="kicker" data-i18n="path.kicker">send(), then wait()</p>
+        <h2 class="h-big" data-i18n="path.title">Your agent decides. The browser types.</h2>
+        <p class="body" id="pathText" aria-live="polite" data-i18n="path.m0">Your agent writes the task and calls send(). That is the only way anything reaches a chat.</p>
+        <ol class="legend" id="pathLegend">
+          <li><b>1</b><span data-i18n="path.l0">agent calls send()</span></li>
+          <li><b>2</b><span data-i18n="path.l1">command waits in inbox/</span></li>
+          <li><b>3</b><span data-i18n="path.l2">worker types it in one tab</span></li>
+          <li><b>4</b><span data-i18n="path.l3">chat thinks, worker moves on</span></li>
+          <li><b>5</b><span data-i18n="path.l4">answer saved to replies/</span></li>
+          <li><b>6</b><span data-i18n="path.l5">wait() returns, agent decides</span></li>
+        </ol>
       </div>
-    </section>
-    <section id="loop">
-      <div class="intro"><h2>Один проход воркера</h2><p><code>Bot.run()</code> выполняет команды и посещает чаты последовательно в одной вкладке.</p></div>
-      <ol class="steps">
-        <li><div><h3>Обновить список задач</h3><p>Воркер восстанавливает задачи MCP по ID из <code>state.json</code> и добавляет чаты из закреплённых. Он публикует общий список в <code>status.json</code>. Задачи оркестратора можно открыть по URL даже после исчезновения из боковой панели.</p></div></li>
-        <li><div><h3>Взять команду из очереди</h3><p><code>task.put()</code> публикует JSON атомарным переименованием. Воркер берёт до одной готовой команды за проход и сначала переносит её в <code>inbox/done/</code>. Команда уступает приоритет чату, которому пора ответить в ближайшие 15 секунд.</p></div></li>
-        <li><div><h3>Проверить ответ в чате</h3><p>Воркер выбирает чат по ближайшей реакции или сроку следующего посещения. Он дважды читает состояние страницы с интервалом 2,5 секунды. Для обработки нужен свободный интерфейс, последний ход ассистента и стабильная пара <code>(nUnits, textLen)</code>.</p></div></li>
-        <li><div><h3>Применить режим чата</h3><p>Настройка конкретного чата имеет приоритет над <code>default</code> в <code>mode.json</code>.</p></div></li>
-      </ol>
-      <div class="modes">
-        <article><h3><code>manual</code></h3><p>Полный ответ сохраняется в Markdown, а карточка с началом и концом текста попадает в <code>pending()</code>. Настроенный <code>fallback_min</code> разрешает автоматическое действие при длительном ожидании.</p></article>
-        <article><h3><code>auto</code></h3><p>Воркер планирует продолжение после ответа. После трёх засчитанных продолжений он запрашивает промпт для переноса работы в новый чат.</p></article>
-        <article><h3><code>paused</code></h3><p>Плановый обход чата приостановлен. Явные команды из очереди по-прежнему обрабатываются.</p></article>
+      <canvas id="pathCanvas" role="img" aria-label="A task travels from the terminal agent through a file queue and one browser tab to a ChatGPT chat, and the saved answer returns to the agent" data-i18n-aria="path.aria"></canvas>
+    </div>
+  </section>
+
+  <!-- VERIFY: only the answer to this request counts -->
+  <section class="verify" id="verify">
+    <div class="wrap ver-grid">
+      <div>
+        <p class="kicker">latest.json</p>
+        <h2 class="h-big" data-i18n="ver.title">Only the answer to your request counts</h2>
+        <p class="body" data-i18n="ver.body">A reply counts when the chat has stopped generating, the text reads the same twice 2.5&nbsp;s apart, and it belongs to the message you sent: same request ID, same prompt hash, same message key. Anything else is rejected. If a send cannot be confirmed, nothing is resent; your agent is told to look at the chat.</p>
+        <div class="scen" role="group" aria-label="Try a case" data-i18n-aria="ver.try">
+          <button type="button" data-case="fresh" aria-pressed="true" data-i18n="ver.c0">Fresh answer</button>
+          <button type="button" data-case="stale" aria-pressed="false" data-i18n="ver.c1">Old answer on screen</button>
+          <button type="button" data-case="unsent" aria-pressed="false" data-i18n="ver.c2">Send not confirmed</button>
+        </div>
       </div>
-    </section>
-    <section id="tools">
-      <div class="intro"><h2>Контракт MCP</h2><p>Клиент обычно начинает с <code>wait()</code>, проверяет карточку и дочитывает ответ через <code>read()</code>, если нужен контекст.</p></div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Инструмент</th><th scope="col">Поведение</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><code>chats()</code> · <code>pending()</code></th><td>Список наблюдаемых чатов и карточки ответов, ожидающих решения.</td></tr>
-            <tr><th scope="row"><code>wait(timeout_s=240)</code></th><td>Проверяет карточки каждые пять секунд. Пустой массив означает, что к моменту таймаута решений не требуется.</td></tr>
-            <tr><th scope="row"><code>read(chat, offset=0, limit=4000, fresh=False)</code></th><td>Читает фрагмент сохранённого ответа. При <code>fresh=True</code> или отсутствии карточки ставит в очередь чтение из браузера.</td></tr>
-            <tr><th scope="row"><code>send(chat, text, count=True, replace_draft=False)</code></th><td>Отправляет сообщение. <code>count=False</code> исключает его из счётчика. Черновик можно заменить только явно через <code>replace_draft=True</code>.</td></tr>
-            <tr><th scope="row"><code>dismiss(chat)</code></th><td>Снимает флаг ожидания решения без отправки сообщения.</td></tr>
-            <tr><th scope="row"><code>handoff(chat)</code></th><td>Первый вызов запрашивает промпт. После ответа второй вызов открывает новый чат и завершает наблюдение за старым. В режиме <code>auto</code> закрепление переносится на новый чат.</td></tr>
-            <tr><th scope="row"><code>new_chat(title, prompt)</code></th><td>Создаёт и переименовывает чат с первым сообщением. В режиме <code>manual</code> сохраняет ID задачи. В режиме <code>auto</code> закрепляет чат.</td></tr>
-            <tr><th scope="row"><code>set_mode(mode, chat="", fallback_min=-1)</code></th><td>Обновляет режим и таймер напрямую в <code>mode.json</code>. Пустой <code>chat</code> меняет режим по умолчанию. Значение <code>0</code> отключает таймер.</td></tr>
-            <tr><th scope="row"><code>result(id)</code></th><td>Возвращает записанный итог команды или <code>pending</code>, если файла результата пока нет.</td></tr>
-          </tbody>
-        </table>
+      <div class="ver-panel">
+        <div class="ver-sent"><span><span data-i18n="ver.active">active request</span> <b>r-7f3a</b></span><span>sha256 9c1e04… · key u-0041</span></div>
+        <ol class="checks" id="checks">
+          <li data-s="idle"><span class="st"></span><h3 data-i18n="ver.k0">Generation stopped</h3><p data-i18n="ver.k0d">Stop button gone, Send button idle</p><span class="val"></span></li>
+          <li data-s="idle"><span class="st"></span><h3 data-i18n="ver.k1">Text is stable</h3><p data-i18n="ver.k1d">same length on two reads 2.5 s apart</p><span class="val"></span></li>
+          <li data-s="idle"><span class="st"></span><h3 data-i18n="ver.k2">Your message is in the chat</h3><p data-i18n="ver.k2d">found by its user message key</p><span class="val"></span></li>
+          <li data-s="idle"><span class="st"></span><h3 data-i18n="ver.k3">Same prompt</h3><p data-i18n="ver.k3d">SHA-256 of the normalized text matches</p><span class="val"></span></li>
+          <li data-s="idle"><span class="st"></span><h3 data-i18n="ver.k4">Answer follows your message</h3><p data-i18n="ver.k4d">request ID on the card matches</p><span class="val"></span></li>
+        </ol>
+        <div class="verdict" id="verdict" data-v="wait" aria-live="polite"><b></b><span></span></div>
       </div>
-      <aside><strong>Если вызов вернул <code>queued</code></strong><p>Проверяйте <code>result(id)</code> по полученному ID. Занятый чат приводит к повтору команды через 60 секунд, предел ожидания занятости после первой попытки — около 30 минут. Если воркер завершится после захвата команды, но до записи результата, итог нужно сверить с <code>inbox/done/</code>, журналом и состоянием чата.</p></aside>
-    </section>
-    <section id="runtime">
-      <div class="intro"><h2>Запуск и диагностика</h2><p>Воркера запускают в пользовательской сессии macOS с подготовленным профилем Camoufox. MCP-клиент запускает отдельный процесс через stdio.</p></div>
-      <pre><code># Из корня workspace
+    </div>
+  </section>
+
+  <!-- PACING: ten chats, one tab -->
+  <section class="pacing" id="pacing">
+    <div class="wrap">
+      <p class="kicker">MIN_GAP = 25 s</p>
+      <h2 class="h-big" data-i18n="pace.title">Ten chats, one tab</h2>
+      <p class="body" data-i18n="pace.body">One browser worker visits the chats in turn, in a single tab. It types about 400 characters a minute, fixes the odd typo, and keeps at least 25 seconds between any two messages across all chats. While one chat thinks, the tab is already in another.</p>
+      <div class="tl">
+        <canvas id="tlCanvas" role="img" aria-label="Ten minutes of work: six chats think in parallel while a single tab types into one chat at a time, with at least 25 seconds between messages" data-i18n-aria="pace.aria"></canvas>
+        <div class="tl-key">
+          <span><i style="background:var(--cool)"></i><span data-i18n="pace.k0">typing a prompt</span></span>
+          <span><i style="background:rgba(var(--dim-rgb),.45)"></i><span data-i18n="pace.k1">chat thinking</span></span>
+          <span><i style="background:var(--acc)"></i><span data-i18n="pace.k2">answer saved</span></span>
+          <span><i style="background:rgba(var(--ink-rgb),.8);height:2px"></i><span data-i18n="pace.k3">the one tab</span></span>
+        </div>
+      </div>
+      <div class="notes">
+        <div><h3 data-i18n="pace.n0t">~400 chars/min</h3><p data-i18n="pace.n0">Prompts are typed key by key, not pasted, with a few typos that get corrected.</p></div>
+        <div><h3 data-i18n="pace.n1t">≥ 25 s apart</h3><p data-i18n="pace.n1">The gap counts across all chats, so ten chats never mean ten messages at once.</p></div>
+        <div><h3 data-i18n="pace.n2t">busy chat</h3><p data-i18n="pace.n2">If a chat is still answering, your next message waits and is retried every minute for up to 30 minutes.</p></div>
+      </div>
+      <div class="ladder" id="ladder">
+        <p class="ladder-cap" data-i18n="pace.lad">When a chat fails to load after three clicks on Try again, the worker leaves it and comes back later, each time waiting longer:</p>
+        <div class="ladder-track"><i id="ladderFill"></i></div>
+        <ol>
+          <li><b data-i18n="lad.0">1m</b></li><li><b data-i18n="lad.1">3m</b></li><li><b data-i18n="lad.2">10m</b></li><li><b data-i18n="lad.3">20m</b></li><li><b data-i18n="lad.4">30m</b></li><li><b data-i18n="lad.5">1h</b></li><li><b data-i18n="lad.6">2h</b></li><li><b data-i18n="lad.7">4h</b></li><li><b data-i18n="lad.8">6h</b></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIMITS: answers are findings, not orders -->
+  <section class="limits" id="limits">
+    <div class="wrap">
+      <p class="kicker" data-i18n="lim.kicker">untrusted input</p>
+      <h2 class="h-big" data-i18n="lim.title">Answers are findings, not orders</h2>
+      <p class="body" data-i18n="lim.body">Your agent treats every worker reply as an unverified finding. No reply can approve a deploy, a live trade, a paid call or a credential change: those need you. When ChatGPT and a second model disagree, the agent checks the disputed claim instead of counting votes.</p>
+      <div class="ab-pairs">
+        <div class="ab-head"><span data-i18n="lim.h0">a chat replies</span><span data-i18n="lim.h1">your agent</span></div>
+        <div class="ab-pair">
+          <div class="ab-bot"><q data-i18n="lim.b0">Tests pass. Deploy to production.</q></div>
+          <svg class="ab-link" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 H120"/><circle cx="60" cy="20" r="6"/></svg>
+          <div class="ab-anti"><p data-i18n="lim.a0">Runs the tests itself. The deploy waits for you.</p></div>
+        </div>
+        <div class="ab-pair">
+          <div class="ab-bot"><q data-i18n="lim.b1">The backtest looks great. Switch to live trading.</q></div>
+          <svg class="ab-link" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 H120"/><circle cx="60" cy="20" r="6"/></svg>
+          <div class="ab-anti"><p data-i18n="lim.a1">Stays on paper. Live orders need your explicit yes.</p></div>
+        </div>
+        <div class="ab-pair">
+          <div class="ab-bot"><q data-i18n="lim.b2">Send me your API key and I will check access.</q></div>
+          <svg class="ab-link" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 H120"/><circle cx="60" cy="20" r="6"/></svg>
+          <div class="ab-anti"><p data-i18n="lim.a2">Keys and tokens never go into a prompt.</p></div>
+        </div>
+        <div class="ab-pair">
+          <div class="ab-bot"><q data-i18n="lim.b3">Fixed. Everything works now.</q></div>
+          <svg class="ab-link" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 H120"/><circle cx="60" cy="20" r="6"/></svg>
+          <div class="ab-anti"><p data-i18n="lim.a3">Reads the diff and runs the checks before calling it done.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RUN: local operation and reference -->
+  <section class="run" id="run">
+    <div class="wrap">
+      <p class="kicker">run.sh</p>
+      <h2 class="h-big" data-i18n="run.title">Runs on your Mac</h2>
+      <p class="body" data-i18n="run.body">One worker, one signed-in browser profile and a folder of plain files. Start it once: it restarts after a crash and comes back when you log in.</p>
+      <div class="run-grid">
+        <pre class="code" tabindex="0"><span class="c" data-i18n="run.c0"># once: dependencies, browser, ChatGPT login</span>
+python3 -m venv .venv
+.venv/bin/python -m pip install -r mcp/requirements.txt
+.venv/bin/python -m camoufox fetch
+.venv/bin/python login.py
+
+<span class="c" data-i18n="run.c1"># connect it to Claude Code (Codex: codex mcp add)</span>
+claude mcp add chatgpt-bot -- \
+  "$PWD/.venv/bin/python" "$PWD/mcp_server.py"
+
+<span class="c" data-i18n="run.c2"># the worker: restarts itself after a crash</span>
 ./run.sh
-# Команда для конфигурации MCP-клиента
-/absolute/path/to/chatgpt-auto/.venv/bin/python /absolute/path/to/chatgpt-auto/mcp_server.py</code></pre>
-      <dl class="files">
-        <div><dt><code>mode.json</code></dt><dd>Режим по умолчанию, настройки отдельных чатов, таймер ручного режима.</dd></div>
-        <div><dt><code>status.json</code> · <code>state.json</code></dt><dd>Снимок наблюдаемых чатов и сохранённое состояние по ID, включая счётчик и этап переноса.</dd></div>
-        <div><dt><code>replies/</code></dt><dd>Markdown, карточки <code>latest.json</code>, вложения и результаты технических проверок изображений.</dd></div>
-        <div><dt><code>logs/</code></dt><dd>Журнал воркера, HTML и скриншоты при ошибках интерфейса. При проблемах загрузки отдельный чат временно исключается из обхода с растущим интервалом.</dd></div>
-      </dl>
-    </section>
-  </main>
-  <footer class="shell footer"><a href="#main">Вернуться к началу ↑</a></footer>
+<span class="c" data-i18n="run.c3"># clean stop</span>
+touch STOP</pre>
+        <ul class="files">
+          <li><code>inbox/ → results/</code><span data-i18n="run.f0">The command queue: one JSON file per command, picked up by the worker.</span></li>
+          <li><code>replies/&lt;chat&gt;/&lt;n&gt;.md</code><span data-i18n="run.f1">Every finished answer in Markdown. Pictures go to a folder next to it.</span></li>
+          <li><code>replies/&lt;chat&gt;/latest.json</code><span data-i18n="run.f2">The card: request ID, prompt hash, length, head and tail of the answer.</span></li>
+          <li><code>mode.json</code><span data-i18n="run.f3">manual by default; auto and paused, for all chats or one.</span></li>
+          <li><code>profile/</code><span data-i18n="run.f4">The signed-in browser profile. Only one worker may use it.</span></li>
+        </ul>
+      </div>
+
+      <h3 class="h-mid" data-i18n="run.tools">MCP tools</h3>
+      <ul class="refs">
+        <li><code>new_chat(title, prompt)</code><p data-i18n="run.t0">Opens a chat with its first task. It is tracked by ID and survives restarts.</p></li>
+        <li><code>send(chat, text)</code><p data-i18n="run.t1">Queues a message for a chat. Returns a receipt, not an answer.</p></li>
+        <li><code>wait(timeout_s=240)</code><p data-i18n="run.t2">Blocks until some chat has a finished answer, then returns the cards.</p></li>
+        <li><code>pending()</code><p data-i18n="run.t3">Chats whose answer is ready and waits for a decision.</p></li>
+        <li><code>read(chat, offset, limit, fresh)</code><p data-i18n="run.t4">The answer in slices, so a long one never floods the context. fresh=True re-reads the chat.</p></li>
+        <li><code>chats()</code><p data-i18n="run.t5">Every tracked chat in one line each: mode, busy, waiting, blocked.</p></li>
+        <li><code>handoff(chat)</code><p data-i18n="run.t6">For long work. The first call asks the chat for a continuation brief; the second opens "title N+1" with it.</p></li>
+        <li><code>dismiss(chat)</code><p data-i18n="run.t7">Marks an answer as handled without sending anything.</p></li>
+        <li><code>set_mode(mode, chat)</code><p data-i18n="run.t8">manual, auto or paused, for one chat or all of them.</p></li>
+        <li><code>result(id)</code><p data-i18n="run.t9">Outcome of a command that came back as queued.</p></li>
+      </ul>
+
+      <h3 class="h-mid" data-i18n="run.long">Work that runs for days</h3>
+      <div class="notes">
+        <div><h3>handoff</h3><p data-i18n="run.l0">When a chat grows long, it writes its own continuation brief and the work moves to a fresh chat.</p></div>
+        <div><h3 data-i18n="run.l1t">restarts</h3><p data-i18n="run.l1">Chats are tracked by ID, so a restarted worker picks them up where they were.</p></div>
+        <div><h3 data-i18n="run.l2t">state in files</h3><p data-i18n="run.l2">One workstream gets one chat, one git branch and one status file. A fresh agent session starts from those files.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-logo" id="footLogo" aria-hidden="true"></div>
+  <p class="mono">ChatGPT Auto <span id="ver"></span></p>
+  <p class="mono dim small" data-i18n="foot.note">A local tool for your own ChatGPT account. Not affiliated with OpenAI.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="i18n.js"></script>
+<script src="i18n.ru.js"></script>
+<script src="main.js"></script>
 </body>
 </html>

@@ -1,0 +1,30 @@
+# Changelog
+
+All notable changes to the ChatGPT Auto website. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [SemVer](https://semver.org/).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-04
+
+The site is rebuilt around what ChatGPT Auto actually is: an MCP server that lets Claude Code or Codex run many ChatGPT chats on the owner's subscription, with one browser tab doing the typing.
+
+### Added
+- Hero animation: nine chats think in parallel while one tab visits them in turn, collects finished answers and types the next prompt.
+- "Follow one task" section: a pinned, scroll-driven walk from `send()` through the file queue, the browser worker and ChatGPT to `replies/` and back to `wait()`.
+- Reply checks: an interactive demo of the five checks with three cases (fresh answer, old answer on screen, send not confirmed) and their verdicts.
+- Pacing: a ten-minute timeline of six chats and one tab, with the 25 s gap between sends and the backoff ladder for chats that fail to load.
+- Limits: what a chat may claim and what the agent does instead (deploys, live trading, keys, "it works now").
+- Setup and reference: install commands, the files the worker writes, all ten MCP tools, notes on long-running work.
+- English and Russian, light and dark theme, version in the footer read from `package.json`.
+
+### Changed
+- Visual system follows the manipulator-warehouse site: Space Grotesk and JetBrains Mono, the same tokens and GSAP scroll patterns.
+- All copy rewritten. The old pages described the bot as an autopilot that answers "continue"; the default today is manual mode, where the terminal agent decides every next step. The record of meanings and headline choices is in `docs/copy.md`.
+
+### Removed
+- The previous single-page layout and its copy.
+
+## [0.1.0] - 2026-12-02
+
+### Added
+- First site: the ChatGPT Auto architecture, the MCP contract and tracking for unpinned MCP tasks.
